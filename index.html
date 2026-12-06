@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fanpage interactiva de El Origen de los Guardianes: conoce a los personajes, la historia, el test interactivo y la galería de momentos memorables.">
+    <title>El Origen de los Guardianes | Fan Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <canvas id="nieve-magica" aria-hidden="true"></canvas>
+    <div id="aviso-busqueda" class="aviso-busqueda" role="status" aria-live="polite"></div>
+
+    <!-- Barra de Navegación -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="logo-link" data-vista="inicio" aria-label="Inicio - El Origen de los Guardianes">
+                <img src="imagenes/logo-oficial-blanco.png" alt="El Origen de los Guardianes" class="nav-logo-img">
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-links">
+                    <li><a href="#inicio" data-vista="inicio">Inicio</a></li>
+                    <li><a href="#historia" data-vista="historia">Historia</a></li>
+                    <li><a href="#personajes" data-vista="personajes">Personajes</a></li>
+                    <li><a href="#aventura" data-vista="aventura">La Película</a></li>
+                    <li><a href="#quiz" data-vista="quiz">Test Guardián</a></li>
+                    <li><a href="#galeria" data-vista="galeria">Galería</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="boton-nieve" id="toggle-nieve" type="button" aria-pressed="true" title="Activar o pausar nieve mágica">
+                    <span aria-hidden="true">❄</span> Nieve
+                </button>
+
+                <form class="buscador" role="search" id="form-busqueda">
+                    <label class="solo-lectores" for="buscar">Buscar en la página</label>
+                    <input id="buscar" type="search" placeholder="Buscar..." autocomplete="off">
+                    <button type="submit" aria-label="Buscar">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7.5"></circle>
+                            <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido-principal">
+        <!-- VISTA INICIO: Banner + Una alianza forjada bajo la Luna + Momentos Memorables -->
+        <div id="vista-inicio" class="vista-seccion">
+            <section id="inicio" class="hero">
+                <img src="imagenes/banner-principal.jpg" alt="El Origen de los Guardianes — Norte, Jack Frost y el Hada de los Dientes" class="hero-bg-img">
+                <div class="hero-vignette"></div>
+                <div class="hero-content">
+                    <span class="badge-dreamworks">DreamWorks Animation</span>
+                    <h1>Protegiendo la luz de la infancia</h1>
+                    <p>Cuando la sombra del Coco amenaza con apagar los sueños del mundo, cinco leyendas inmortales unen su magia para defender la esperanza y el asombro.</p>
+                    <div class="hero-buttons">
+                        <a href="#personajes" data-vista="personajes" class="btn-primary">Conocer a los Guardianes</a>
+                        <a href="#quiz" data-vista="quiz" class="btn-secondary">¿Qué Guardián eres?</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección: Una alianza forjada bajo la Luna -->
+            <section id="historia" class="section-band section-alliance">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-kicker light-kicker">La Leyenda</span>
+                        <h2>Una alianza forjada bajo la Luna</h2>
+                        <div class="divider light-divider"></div>
+                    </div>
+
+                    <div class="alliance-layout">
+                        <div class="alliance-story">
+                            <p class="lead-paragraph"><strong>El Origen de los Guardianes</strong> reúne a las figuras más queridas de la imaginación infantil: <strong>Norte</strong> (Santa Claus), <strong>Aster</strong> (el Conejo de Pascua), <strong>Hada</strong> (el Hada de los Dientes) y <strong>Sandy</strong> (Sandman, el creador de los dulces sueños).</p>
+                            <p>Cuando <strong>Pitch Black</strong>, el Rey de las Pesadillas, emerge de las sombras para sumergir el mundo en el miedo, el Hombre de la Luna elige a un nuevo y rebelde aliado: <strong>Jack Frost</strong>, un espíritu invernal que deberá descubrir su propio centro para ser visto y creído.</p>
+
+                            <div class="pillars-row">
+                                <div class="pillar-box">
+                                    <span class="pillar-value">2012</span>
+                                    <span class="pillar-title">Estreno Mundial</span>
+                                    <span class="pillar-sub">DreamWorks Animation</span>
+                                </div>
+                                <div class="pillar-box">
+                                    <span class="pillar-value">5</span>
+                                    <span class="pillar-title">Guardianes</span>
+                                    <span class="pillar-sub">Asombro, Esperanza, Recuerdos, Sueños y Diversión</span>
+                                </div>
+                                <div class="pillar-box">
+                                    <span class="pillar-value">1</span>
+                                    <span class="pillar-title">Misión Eterna</span>
+                                    <span class="pillar-sub">Mantener viva la ilusión</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="alliance-quote-editorial" aria-label="Cita de Norte">
+                            <div class="quote-accent-line" aria-hidden="true"></div>
+                            <span class="quote-opening-mark" aria-hidden="true">“</span>
+                            <blockquote>
+                                Nuestro trabajo es proteger a los niños del mundo. Mientras crean en nosotros, nunca estaremos solos.
+                            </blockquote>
+                            <div class="quote-author-block">
+                                <span class="quote-author-name">Norte</span>
+                                <span class="quote-author-role">Guardián del Asombro</span>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galería de Momentos Memorables (Parte del inicio) -->
+            <section id="galeria" class="section-moments">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Momentos Memorables</h2>
+                        <div class="divider light-divider"></div>
+                    </div>
+
+                    <div class="moments-grid">
+                        <figure class="moment-card">
+                            <img src="imagenes/galeria-1.jpg" alt="El Taller de Norte en el Polo">
+                            <figcaption class="moment-caption">El Taller de Norte en el Polo</figcaption>
+                        </figure>
+
+                        <figure class="moment-card">
+                            <img src="imagenes/galeria-2.jpg" alt="La unión frente a las sombras">
+                            <figcaption class="moment-caption">La unión frente a las sombras</figcaption>
+                        </figure>
+
+                        <figure class="moment-card">
+                            <img src="imagenes/galeria-3.jpg" alt="El poder del invierno">
+                            <figcaption class="moment-caption">El poder del invierno</figcaption>
+                        </figure>
+
+                        <figure class="moment-card">
+                            <img src="imagenes/galeria-4.jpg" alt="La magia continúa">
+                            <figcaption class="moment-caption">La magia continúa</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VISTA SEPARADA: PERSONAJES -->
+        <div id="vista-personajes" class="vista-seccion oculto">
+            <section id="personajes" class="section-band section-characters vista-sola-top">
+                <div class="container">
+                    <div class="vista-barra-superior">
+                        <button type="button" class="btn-volver-inicio" data-vista="inicio">← Volver al inicio</button>
+                    </div>
+                    <div class="section-header">
+                        <span class="section-kicker">Protagonistas y Sombra</span>
+                        <h2>Los Guardianes y su Némesis</h2>
+                        <p>Haz clic en cualquier tarjeta para descubrir su centro mágico, sus poderes y su frase emblemática.</p>
+                        <div class="divider"></div>
+                    </div>
+
+                    <div class="cards-grid">
+                        <!-- Jack Frost -->
+                        <div class="character-card" data-character="jack" tabindex="0" role="button" aria-label="Ver información de Jack Frost">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <div class="card-img-wrapper">
+                                        <img src="imagenes/jack-frost.jpg" alt="Jack Frost">
+                                    </div>
+                                    <div class="card-info">
+                                        <span class="badge-center">Centro: Diversión</span>
+                                        <h3>Jack Frost</h3>
+                                        <p>Espíritu del Invierno</p>
+                                    </div>
+                                </div>
+                                <div class="card-back">
+                                    <div class="card-back-body">
+                                        <span class="back-kicker">Guardián de la Diversión</span>
+                                        <h3>Jack Frost</h3>
+                                        <p>Inmortal, travieso y libre como el viento helado. Su cayado canaliza la escarcha y le recuerda que la alegría es capaz de derretir cualquier temor.</p>
+                                        <div class="power-tag">Poder: Control del hielo y la nieve</div>
+                                        <em class="card-quote">«Lo que llevas dentro es más fuerte que cualquier miedo.»</em>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Norte -->
+                        <div class="character-card" data-character="norte" tabindex="0" role="button" aria-label="Ver información de Norte">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <div class="card-img-wrapper">
+                                        <img src="imagenes/santa-claus.jpg" alt="Norte">
+                                    </div>
+                                    <div class="card-info">
+                                        <span class="badge-center">Centro: Asombro</span>
+                                        <h3>Norte</h3>
+                                        <p>Líder de los Guardianes</p>
+                                    </div>
+                                </div>
+                                <div class="card-back">
+                                    <div class="card-back-body">
+                                        <span class="back-kicker">Guardián del Asombro</span>
+                                        <h3>Norte</h3>
+                                        <p>Un guerrero cosaco de corazón noble que lidera desde el Polo Norte. Mira el mundo con la curiosidad intacta de un niño.</p>
+                                        <div class="power-tag">Poder: Globos de nieve y sables gemelos</div>
+                                        <em class="card-quote">«¿Qué es lo que llevas dentro que te hace ser quien eres? ¡Eso es tu centro!»</em>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hada de los Dientes -->
+                        <div class="character-card" data-character="hada" tabindex="0" role="button" aria-label="Ver información del Hada de los Dientes">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <div class="card-img-wrapper">
+                                        <img src="imagenes/hada-dientes.jpg" alt="Hada de los Dientes">
+                                    </div>
+                                    <div class="card-info">
+                                        <span class="badge-center">Centro: Recuerdos</span>
+                                        <h3>Hada</h3>
+                                        <p>Hada de los Dientes</p>
+                                    </div>
+                                </div>
+                                <div class="card-back">
+                                    <div class="card-back-body">
+                                        <span class="back-kicker">Guardiana de los Recuerdos</span>
+                                        <h3>Hada de los Dientes</h3>
+                                        <p>Mitad humana, mitad colibrí. Resguarda cada diente de leche porque en ellos viven los recuerdos más preciados de la infancia.</p>
+                                        <div class="power-tag">Poder: Vuelo supersónico y haditas</div>
+                                        <em class="card-quote">«No son solo dientes, ¡son los recuerdos más importantes de su infancia!»</em>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Conejo de Pascua -->
+                        <div class="character-card" data-character="conejo" tabindex="0" role="button" aria-label="Ver información del Conejo de Pascua">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <div class="card-img-wrapper">
+                                        <img src="imagenes/conejo-pascua.jpg" alt="Conejo de Pascua">
+                                    </div>
+                                    <div class="card-info">
+                                        <span class="badge-center">Centro: Esperanza</span>
+                                        <h3>Aster</h3>
+                                        <p>Conejo de Pascua</p>
+                                    </div>
+                                </div>
+                                <div class="card-back">
+                                    <div class="card-back-body">
+                                        <span class="back-kicker">Guardián de la Esperanza</span>
+                                        <h3>Aster Bunnymund</h3>
+                                        <p>Protector de la naturaleza y los nuevos comienzos. Defiende la primavera y la fe de los niños con sus bumeranes tallados.</p>
+                                        <div class="power-tag">Poder: Túneles subterráneos y bumeranes</div>
+                                        <em class="card-quote">«La Pascua trata de nuevos comienzos, nuevos brotes y esperanza.»</em>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sandman -->
+                        <div class="character-card" data-character="sandman" tabindex="0" role="button" aria-label="Ver información de Sandman">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <div class="card-img-wrapper">
+                                        <img src="imagenes/sandman.jpg" alt="Sandman">
+                                    </div>
+                                    <div class="card-info">
+                                        <span class="badge-center">Centro: Sueños</span>
+                                        <h3>Sandy</h3>
+                                        <p>Sandman</p>
+                                    </div>
+                                </div>
+                                <div class="card-back">
+                                    <div class="card-back-body">
+                                        <span class="back-kicker">Guardián de los Sueños</span>
+                                        <h3>Sandman</h3>
+                                        <p>El más antiguo y sabio de los Guardianes. Aunque no pronuncia palabra, teje dorados sueños de arena que iluminan la noche.</p>
+                                        <div class="power-tag">Poder: Arena de los sueños dorados</div>
+                                        <em class="card-quote">«Los sueños dorados iluminan incluso la noche más oscura.»</em>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pitch Black -->
+                        <div class="character-card villain-card" data-character="pitch" tabindex="0" role="button" aria-label="Ver información de Pitch Black">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <div class="card-img-wrapper">
+                                        <img src="imagenes/pitch-black.jpg" alt="Pitch Black">
+                                    </div>
+                                    <div class="card-info">
+                                        <span class="badge-center villain-badge">Sombra: Miedo</span>
+                                        <h3>Pitch Black</h3>
+                                        <p>El Rey de las Pesadillas</p>
+                                    </div>
+                                </div>
+                                <div class="card-back villain-back">
+                                    <div class="card-back-body">
+                                        <span class="back-kicker villain-kicker">Señor de las Sombras</span>
+                                        <h3>Pitch Black</h3>
+                                        <p>Se alimenta de la oscuridad y la duda. Transforma los sueños dorados en pesadillas negras para borrar la creencia en los Guardianes.</p>
+                                        <div class="power-tag villain-tag">Poder: Corceles de arena oscura</div>
+                                        <em class="card-quote">«¿Quieres saber qué se siente cuando nadie cree en ti?»</em>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VISTA SEPARADA: LA PELÍCULA -->
+        <div id="vista-aventura" class="vista-seccion oculto">
+            <section id="aventura" class="section-band section-adventure vista-sola-top">
+                <div class="container">
+                    <div class="vista-barra-superior">
+                        <button type="button" class="btn-volver-inicio" data-vista="inicio">← Volver al inicio</button>
+                    </div>
+                    <div class="adventure-grid">
+                        <div class="adventure-text">
+                            <span class="section-kicker">La magia comienza aquí</span>
+                            <h2>Una aventura extraordinaria</h2>
+                            <p><strong>El origen de los guardianes</strong> es una película animada de fantasía estrenada en 2012 por DreamWorks Animation. En ella, cinco leyendas inmortales unen fuerzas cuando Pitch Black amenaza con sumergir el mundo en el miedo.</p>
+                            <p>Para derrotarlo, deberán ayudar a <strong>Jack Frost</strong> a descubrir su verdadero propósito: aquello que lleva dentro de su corazón y que lo convierte en un verdadero Guardián.</p>
+
+                            <div class="adventure-highlights">
+                                <div class="highlight-card">
+                                    <div class="highlight-icon" aria-hidden="true">📖</div>
+                                    <div>
+                                        <h3>Inspiración literaria</h3>
+                                        <p>Basada en la saga de libros <em>The Guardians of Childhood</em> de William Joyce.</p>
+                                    </div>
+                                </div>
+                                <div class="highlight-card">
+                                    <div class="highlight-icon" aria-hidden="true">🎬</div>
+                                    <div>
+                                        <h3>Producción ejecutiva</h3>
+                                        <p>Contó con Guillermo del Toro como productor ejecutivo y banda sonora de Alexandre Desplat.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="#quiz" data-vista="quiz" class="btn-navy">Ir al Test Guardián <span aria-hidden="true">→</span></a>
+                        </div>
+
+                        <div class="adventure-visual">
+                            <figure class="postcard-frame">
+                                <div class="postcard-photo">
+                                    <img src="imagenes/aventura.jpg" alt="Los Guardianes viajando juntos en el trineo de Norte">
+                                </div>
+                                <figcaption>«¿Cuál es tu centro?» — La pregunta que define a cada Guardián.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VISTA SEPARADA: TEST GUARDIÁN -->
+        <div id="vista-quiz" class="vista-seccion oculto">
+            <section id="quiz" class="section-band section-quiz vista-sola-top">
+                <div class="container quiz-container-compact">
+                    <div class="vista-barra-superior">
+                        <button type="button" class="btn-volver-inicio" data-vista="inicio">← Volver al inicio</button>
+                    </div>
+                    <div class="section-header quiz-header-compact">
+                        <span class="section-kicker texto-dorado-test">Test Interactivo</span>
+                        <h2>¿Qué Guardián eres?</h2>
+                        <p class="quiz-intro-desc">Responde cuatro preguntas y descubre cuál de los Guardianes comparte tu esencia y tu centro mágico.</p>
+                        <div class="divider quiz-divider-accent"></div>
+                    </div>
+
+                    <div class="quiz-contenedor" id="quiz-caja">
+                        <div class="quiz-progreso">
+                            <span id="quiz-paso-texto">Pregunta 1 de 4</span>
+                            <div class="quiz-barra">
+                                <div class="quiz-barra-relleno" id="quiz-barra" style="width: 25%;"></div>
+                            </div>
+                        </div>
+
+                        <div id="quiz-preguntas-area">
+                            <h3 class="quiz-pregunta" id="quiz-pregunta"></h3>
+                            <div class="quiz-opciones" id="quiz-opciones"></div>
+                        </div>
+
+                        <div class="quiz-resultado oculto" id="quiz-resultado">
+                            <div class="resultado-tarjeta">
+                                <div class="resultado-foto">
+                                    <img id="resultado-img" src="" alt="">
+                                </div>
+                                <div class="resultado-info">
+                                    <span class="resultado-centro" id="resultado-centro"></span>
+                                    <h3 id="resultado-nombre"></h3>
+                                    <p id="resultado-descripcion"></p>
+                                    <em class="resultado-frase" id="resultado-frase"></em>
+                                    <div class="resultado-acciones">
+                                        <button class="btn-primary" type="button" id="btn-reiniciar-quiz">Volver a hacer el test ↻</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pie de página (Final de la página) -->
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-left">
+                <a href="#inicio" data-vista="inicio" class="footer-logo-link" aria-label="Volver al inicio">
+                    <img src="imagenes/logo-oficial-blanco.png" alt="El Origen de los Guardianes" class="footer-logo-img">
+                </a>
+                <p class="footer-subtitle">Fan Page Interactiva | Proyecto académico de Diseño Gráfico</p>
+                <p class="footer-disclaimer">Sitio realizado con fines educativos y sin afiliación oficial con DreamWorks Animation.</p>
+            </div>
+
+            <div class="footer-nav-columns">
+                <div class="footer-col">
+                    <a href="#personajes" data-vista="personajes">Personajes</a>
+                    <a href="#historia" data-vista="inicio">Historia</a>
+                    <a href="#galeria" data-vista="inicio">Galería</a>
+                </div>
+                <div class="footer-col">
+                    <a href="#aventura" data-vista="aventura">La Película</a>
+                    <a href="#quiz" data-vista="quiz">Test Guardián</a>
+                    <a href="#inicio" data-vista="inicio">Volver arriba ↑</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="anio-actual">2026</span> Fan Page El origen de los guardianes · Proyecto académico</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
